@@ -7,11 +7,19 @@ use App\Models\Producto;
 
 class ProductoController extends Controller
 {
-    //metofdo para retornar todos los productos
+  
     public function index()
     {
-        $productos = Producto::all();
+        $productos = Producto::paginate(10); 
         return response()->json($productos);
+    }
+   
+
+    //mostrar splo un producto por su id
+    public function show(int $id)
+    {
+        $producto = Producto::findOrFail($id);
+        return response()->json($producto);
     }
    
 
