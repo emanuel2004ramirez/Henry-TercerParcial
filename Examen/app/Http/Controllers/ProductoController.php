@@ -14,4 +14,18 @@ class ProductoController extends Controller
         return response()->json($productos);
     }
    
+
+    //Metodo para crear un nuevo producto
+    public function store(Request $request)
+    {
+        $request->validate([
+            'codigo' => 'required|string|max:20|unique:productos',
+            'nombre' => 'required|string|max:100',
+            'precio' => 'required|numeric|min:0',           
+        'stock' => 'required|integer|min:0',
+
+        ]); 
+        $producto = Producto::create($request->all());
+        return response()->json($producto, 201);
+    }
 }

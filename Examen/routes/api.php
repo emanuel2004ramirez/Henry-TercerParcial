@@ -8,6 +8,7 @@ Route::post('/login', [App\Http\Controllers\LoginController::class, 'login']);
 
 //Probar rutas sin proteccion de autenticacion
 Route::get('/productos', [App\Http\Controllers\ProductoController::class, 'index']);
+Route::post('/productos', [App\Http\Controllers\ProductoController::class, 'store']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [App\Http\Controllers\LoginController::class, 'logout']);
