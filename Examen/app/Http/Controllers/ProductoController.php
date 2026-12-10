@@ -42,4 +42,13 @@ class ProductoController extends Controller
         $producto->update($request->all());
         return response()->json($producto); 
     }
+
+
+    //Metodo para eliminar un producto existente
+    public function destroy(int $id)
+    {
+        $producto = Producto::findOrFail($id);          
+        $producto->delete();
+        return response()->json(['message' => 'Producto eliminado exitosamente']);    
+    }
 }

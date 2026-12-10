@@ -10,6 +10,7 @@ Route::post('/login', [App\Http\Controllers\LoginController::class, 'login']);
 Route::get('/productos', [App\Http\Controllers\ProductoController::class, 'index']);
 Route::post('/productos', [App\Http\Controllers\ProductoController::class, 'store']);
 Route::put('/productos/{id}', [App\Http\Controllers\ProductoController::class, 'update']);
+Route::delete('/productos/{id}', [App\Http\Controllers\ProductoController::class, 'destroy']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [App\Http\Controllers\LoginController::class, 'logout']);
